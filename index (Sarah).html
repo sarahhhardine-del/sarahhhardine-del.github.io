@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sarah Catherine: audio labelling, captioning and geospatial analysis</title>
+<meta name="claude:search" content="Portfolio for Sarah Catherine covering audio labelling, video captioning, audio preparation and geospatial analysis. Has a playable annotation timeline, sample caption files, a noise cleanup demo, work history and contact details.">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1fb;--panel:#fff;--ink:#17163a;--mute:#53547a;--line:#cfd3ea;--a:#4a36d6;--s1:#ffd45c;--s2:#7fe0c3;--bgs:#ffb3c7;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121130;--panel:#1c1b42;--ink:#eef0ff;--mute:#b4b6da;--line:#37366b;--a:#a99cff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121130;--panel:#1c1b42;--ink:#eef0ff;--mute:#b4b6da;--line:#37366b;--a:#a99cff;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
+main,nav,footer{max-width:1000px;margin:auto;padding:0 20px}
+nav{display:flex;flex-wrap:wrap;gap:18px;padding-top:16px}a{color:var(--a)}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0 0 12px}
+h1{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:800;margin-top:56px;max-width:14ch}
+h2{font-size:2rem}section{padding-top:72px}p{max-width:68ch}
+button{font:inherit;background:var(--panel);color:var(--ink);border:2px solid var(--a);border-radius:30px;padding:7px 18px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--a);color:var(--bg)}:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:20px}
+.scroll{overflow-x:auto}.tl{min-width:640px;position:relative}
+.tier{display:grid;grid-template-columns:100px 1fr;align-items:center;margin:6px 0}
+.lane{position:relative;height:38px;border-bottom:1px solid var(--line)}
+.seg{position:absolute;top:3px;bottom:3px;border-radius:6px;font-size:13px;padding:5px 6px;overflow:hidden;white-space:nowrap;color:#17163a;background:var(--s1)}
+.t{background:var(--s2)}.b{background:var(--bgs)}
+#head{position:absolute;top:0;bottom:0;left:100px;width:2px;background:var(--a)}
+#cap{min-height:3.4em;text-align:center;font-size:1.15rem;font-weight:700;margin:14px auto 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.grid .box{margin:0}
+pre{overflow-x:auto;font-size:13px;line-height:1.5;margin:0;white-space:pre}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+.job{display:grid;grid-template-columns:170px 1fr;gap:16px;border-top:1px solid var(--line);padding:18px 0}.job span{color:var(--mute)}.job p{margin:0}
+@media(max-width:620px){.job{grid-template-columns:1fr;gap:4px}}
+footer{padding-top:72px;padding-bottom:40px}
+:root:root:root{--bg:#15110c;--panel:#211b15;--ink:#ede5d8;--mute:#b5a897;--line:#3b342c;--a:#e0ac5b;color-scheme:dark}
+body{font-family:"Hanken Grotesk",system-ui,sans-serif;background:radial-gradient(circle at 85% 0,#3a2c17 0,transparent 560px),linear-gradient(#ffffff09 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,#ffffff09 1px,transparent 1px) 0 0/56px 56px,var(--bg)}
+main,nav,footer{max-width:1180px}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400}h3{font-size:1.5rem}h2{font-size:2.8rem}
+h1{font-size:clamp(3.2rem,7.5vw,6.4rem);line-height:.98;margin:0 0 24px;max-width:none}h1 em{color:var(--a)}h1 span{color:#c9bba8}
+nav,.mono,.pill,button,.term{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+nav{align-items:center;gap:26px}nav strong{margin-right:auto}nav strong::before,.pill::before{content:"●";color:#8d9c6c;margin-right:10px}nav a{color:var(--ink);text-decoration:none}nav a i{color:#7d7264;font-style:normal;margin-right:6px}
+nav a.cta{background:var(--a);color:#15110c;padding:8px 14px;border-radius:12px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:end;padding-top:90px}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:9px 18px;margin:0 0 30px}
+.mono{color:var(--a)}
+.term{background:var(--panel);border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 30px 60px #0008}
+.term header{padding:16px 24px;border-bottom:1px solid var(--line);color:var(--mute)}.term header b{color:#cb6655;letter-spacing:4px;margin-right:10px}
+.term dl{display:grid;grid-template-columns:80px 1fr;gap:8px;margin:0;padding:24px}.term dt{color:#7fa6bd}.term dd{margin:0}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+</style></head><body>
+<nav><strong>sarah.catherine</strong><a href="#samples"><i>01</i>samples</a><a href="#engineering"><i>02</i>audio</a><a href="#geo"><i>03</i>geospatial</a><a href="#experience"><i>04</i>experience</a><a class="cta" href="#contact">$ ./contact</a></nav>
+<main>
+<div class="hero"><div><p class="pill">Audio labelling, captioning and GIS</p>
+<h1>I label <em>every voice,</em> <span>every sound</span> and every second.</h1>
+<p class="mono">Audio Labeller · Captioner · Geospatial Analyst</p>
+<p>I’m Sarah Catherine, an audio labeller and captioner who is also a geospatial and remote sensing analyst. I bring technical-project discipline to speaker identification, tone and emotion tagging, background sound annotation and time-aligned captions. Native English speaker.</p></div>
+<div class="term"><header><b>●●●</b>sarah@georgia:~</header><dl><dt>name</dt><dd>Sarah Catherine</dd><dt>based</dt><dd>Winder, Georgia</dd><dt>audio</dt><dd>["labelling","captions","cleanup"]</dd><dt>tools</dt><dd>["audacity","elan","descript"]</dd><dt>output</dt><dd>["srt","vtt"]</dd><dt>also</dt><dd>GIS and remote sensing</dd></dl></div></div>
+
+<div class="box">
+<h3>Play an annotated clip</h3>
+<p>An illustrative 16-second field interview, written for this portfolio. The background sounds are synthesised and the speech appears as captions only.</p>
+<button id="play">Play clip</button>
+<div class="scroll"><div class="tl" id="tl"><div id="head"></div></div></div>
+<p id="cap" aria-live="polite">Press play to follow the labels.</p>
+</div>
+
+<section id="samples"><h2>Annotation and captioning samples</h2>
+<p>These examples are illustrative, so no client recording or private content is shown.</p>
+<div class="grid">
+<div class="box"><h3>Video captions (SRT)</h3><pre>1
+00:00:00,500 --> 00:00:03,800
+INTERVIEWER: When did the creek
+start flooding this field?
+
+2
+00:00:04,200 --> 00:00:07,900
+LANDOWNER: [concerned] Two springs ago.
+It came right up to the barn.
+
+3
+00:00:08,100 --> 00:00:09,400
+[tractor engine starts]</pre></div>
+<div class="box"><h3>Web captions (VTT)</h3><pre>WEBVTT
+
+00:00.500 --> 00:03.800
+&lt;v Interviewer>When did the creek
+start flooding this field?
+
+00:04.200 --> 00:07.900
+&lt;v Landowner>Two springs ago.
+It came right up to the barn.
+
+00:08.100 --> 00:09.400
+[tractor engine starts]</pre></div>
+</div>
+<div class="box scroll"><h3>Segment annotation table</h3>
+<table><tr><th>Time</th><th>Speaker</th><th>Tone and emotion</th><th>Delivery</th><th>Background</th></tr>
+<tr><td>0.5–3.8</td><td>Interviewer</td><td>Neutral, curious</td><td>Even pace</td><td>Light wind</td></tr>
+<tr><td>4.2–7.9</td><td>Landowner</td><td>Concerned</td><td>Slower, stress on “barn”</td><td>Birdsong</td></tr>
+<tr><td>9.6–12.8</td><td>Engineer</td><td>Explanatory, technical</td><td>Clear, measured</td><td>Engine hum</td></tr>
+<tr><td>13.2–15.6</td><td>Landowner</td><td>Relieved</td><td>Softer, trailing off</td><td>Soft music</td></tr></table></div>
+<div class="box"><h3>My labelling rules for this sample</h3><ul>
+<li>Speaker names stay identical across the whole file.</li>
+<li>Sounds go in square brackets and describe what is heard.</li>
+<li>Tone is tagged only when the delivery supports it.</li>
+<li>Timing, spelling and speaker changes get a final quality check.</li></ul></div>
+</section>
+
+<section id="engineering"><h2>Audio preparation and cleanup</h2>
+<p>Before annotating, I reduce noise and level the source audio in Audacity so quiet words are easier to caption accurately. Compare a synthetic test tone with hiss and after the hiss is removed. This shows the idea and is not a client file.</p>
+<button id="noisy">Hear with noise</button> <button id="clean">Hear cleaned</button>
+<div class="box"><h3>Example workflow</h3><ol>
+<li>Keep an untouched copy of the original.</li>
+<li>Sample a noise-only stretch and apply gentle noise reduction.</li>
+<li>Level the speakers, then listen for clipped or distorted words.</li>
+<li>Annotate in ELAN or oTranscribe, then export SRT or VTT.</li></ol></div>
+</section>
+
+<section><h2>Projects and tools</h2>
+<div class="grid">
+<div class="box"><h3>140+ hours captioned</h3><p>Stakeholder meetings, field interviews and technical briefings, time-aligned with speaker diarisation, tone labels and background tags. Delivered as SRT files with annotated notes, 2023–2024.</p></div>
+<div class="box"><h3>About 60 hours documented</h3><p>Field interviews and educational vignettes on land use and natural resources, with timed labels, English captions and annotation tables, 2020–2022.</p></div>
+<div class="box"><h3>Tools</h3><p>Audacity, ELAN, oTranscribe, Express Scribe and Descript. Certificate in Audio Transcription, Labelling and Captioning (online course, 2023).</p></div>
+</div></section>
+
+<section id="geo"><h2>Geospatial and remote sensing</h2>
+<div class="grid">
+<div class="box"><h3>Faster image processing</h3><p>Python and ModelBuilder workflows cut repetitive processing by almost 40% on consistent project types.</p></div>
+<div class="box"><h3>Python data pipelines</h3><p>Imagery, LiDAR and vector processing, spectral indices and change detection that saved more than 45% of repetitive processing time.</p></div>
+<div class="box"><h3>Flood and slope analysis</h3><p>LiDAR elevation models fused with imagery for transportation and energy clients.</p></div>
+</div>
+<p>ArcGIS Pro, QGIS, ENVI, ERDAS Imagine, Google Earth Engine, GDAL, Rasterio, GeoPandas, PostGIS, SAR and multispectral analysis, GPS/GNSS, cartography and QA/QC.</p></section>
+
+<section id="experience"><h2>Experience</h2><div id="jobs"></div></section>
+
+<section><h2>Education and credentials</h2>
+<p><strong>MS Geography, Remote Sensing and GIS</strong>, University of Georgia, 2018. Thesis on land-cover change and urbanisation in metropolitan Atlanta using Landsat.</p>
+<p><strong>BS Geography, GIS emphasis</strong>, University of Georgia, 2016, magna cum laude.</p>
+<p>GISP, Esri ArcGIS Desktop Associate, FAA Part 107 Remote Pilot. Languages: English (native), French.</p></section>
+</main>
+<footer id="contact"><h2>Have recordings that need accurate labels?</h2>
+<p><a href="mailto:sarahhardine@gmail.com">sarahhardine@gmail.com</a><br><a href="tel:+16783055289">(678) 305-5289</a><br>Winder, Georgia</p></footer>
+<script>
+const $=id=>document.getElementById(id),D=16;
+[["Speaker","",[[.5,3.8,"Interviewer"],[4.2,7.9,"Landowner"],[9.6,12.8,"Engineer"],[13.2,15.6,"Landowner"]]],
+["Tone","t",[[.5,3.8,"curious"],[4.2,7.9,"concerned"],[9.6,12.8,"explanatory"],[13.2,15.6,"relieved"]]],
+["Background","b",[[0,4,"wind"],[4,8,"birds"],[8,13,"engine hum"],[13,16,"soft music"]]]].forEach(([n,c,s])=>{
+$("tl").insertAdjacentHTML("beforeend",`<div class="tier"><b>${n}</b><div class="lane">${s.map(([a,b,l])=>`<div class="seg ${c}" style="left:${a/D*100}%;width:${(b-a)/D*100}%">${l}</div>`).join("")}</div></div>`)});
+const caps=[[.5,3.8,"Interviewer: When did the creek start flooding this field?"],[4.2,7.9,"Landowner: Two springs ago. It came right up to the barn."],[8.1,9.4,"[tractor engine starts]"],[9.6,12.8,"Engineer: The elevation data shows a low channel here."],[13.2,15.6,"Landowner: Good. At least now we know why."]];
+let ctx,nodes=[],raf;
+function stop(){nodes.forEach(n=>{try{n.stop()}catch(e){}});nodes=[];cancelAnimationFrame(raf);$("play").textContent="Play clip"}
+function audio(){ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();return ctx}
+function out(src,vol,at,dur,filter){const g=ctx.createGain();g.gain.value=vol;let n=src;if(filter){const f=ctx.createBiquadFilter();f.type="lowpass";f.frequency.value=filter;n.connect(f);n=f}n.connect(g).connect(ctx.destination);src.start(at);src.stop(at+dur);nodes.push(src)}
+function noise(vol,at,dur,filter){const b=ctx.createBuffer(1,ctx.sampleRate*dur,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=ctx.createBufferSource();s.buffer=b;out(s,vol,at,dur,filter)}
+function tone(hz,vol,at,dur,type="sine"){const o=ctx.createOscillator();o.type=type;o.frequency.value=hz;out(o,vol,at,dur)}
+$("play").onclick=()=>{if($("play").textContent==="Stop")return stop();stop();$("play").textContent="Stop";const start=performance.now();
+try{audio();const t=ctx.currentTime;noise(.12,t,4,500);for(let i=0;i<10;i++)tone(2200+(i%3)*400,.04,t+4+i*.4,.09);tone(70,.05,t+8,5,"sawtooth");[262,330,392,523,392,330].forEach((f,i)=>tone(f,.05,t+13+i*.5,.45))}catch(e){}
+(function step(){const s=(performance.now()-start)/1000;if(s>=D){stop();return}$("head").style.left=`calc(100px + (100% - 100px) * ${s/D})`;const c=caps.find(c=>s>=c[0]&&s<c[1]);const txt=c?c[2]:" ";if($("cap").textContent!==txt)$("cap").textContent=txt;raf=requestAnimationFrame(step)})()};
+function demo(hiss){stop();audio();const t=ctx.currentTime;[220,277,330,277].forEach((f,i)=>tone(f,.12,t+i*.5,.42,"triangle"));if(hiss)noise(.08,t,2)}
+$("noisy").onclick=()=>demo(true);$("clean").onclick=()=>demo(false);
+$("jobs").innerHTML=[["Apr 2024 to now","Senior Geospatial Analyst","GeoDecisions / Gannett Fleming. Remote sensing and GIS projects worth $80,000 to $350,000; mentoring junior staff."],["Apr 2023 to Mar 2024","Freelance Audio Captioner and Labeller","Independent contractor. Captions, diarisation, tone and background annotation."],["Jul 2021 to Mar 2023","Geospatial Data Analyst, Python and Automation","AECOM. Data pipelines, spatial databases and analysis tools."],["2020 to 2022","Audio Documentation Specialist","Freelance. Field and technical content."],["Sep 2019 to Jun 2021","Remote Sensing / GIS Specialist","Georgia DNR, Environmental Protection Division. Water, wetland and land-use monitoring."],["Feb 2018 to Sep 2018","GIS Analyst","Woolpert. LiDAR terrain models and mapping quality control."],["Jun 2016 to Jan 2018","GIS Technician / Remote Sensing Assistant","University of Georgia. Imagery processing, maps and field data."]].map(([d,r,x])=>`<div class="job"><span>${d}</span><div><h3>${r}</h3><p>${x}</p></div></div>`).join("");
+</script></body></html>
